@@ -4,7 +4,7 @@ import SafetyNotice from '../components/SafetyNotice'
 import { useToast } from '../components/Toast'
 import { WELCOME_MESSAGES, QUICK_CHIPS } from '../data/mockData'
 import { SAFETY_DISCLAIMER } from '../data/aiPrompt'
-import { apiUrl } from '../api'
+import { apiFetch } from '../api'
 import './ChatPage.css'
 
 function getWelcome(topic) {
@@ -38,12 +38,10 @@ export default function ChatPage({ onBack, initialTopic, onGenerateResult }) {
   const fetchAIReply = async (userMessage) => {
     setIsTyping(true)
     try {
-      const res = await fetch(apiUrl('/api/chat'), {
+      const data = await apiFetch('/api/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: userMessage }),
       })
-      const data = await res.json()
       setMessages((prev) => {
         const aiMsg = { id: Date.now(), role: 'ai', text: data.reply, time: getTime() }
         const next = [...prev, aiMsg]
@@ -51,7 +49,7 @@ export default function ChatPage({ onBack, initialTopic, onGenerateResult }) {
         return next
       })
     } catch {
-      showToast('网络异常，请检查后端服务是否已启动')
+      showToast('AI服务暂时不可用，请稍后再试')
     } finally {
       setIsTyping(false)
     }
@@ -64,19 +62,17 @@ export default function ChatPage({ onBack, initialTopic, onGenerateResult }) {
 
     setIsGenerating(true)
     try {
-      const res = await fetch(apiUrl('/api/medical-result'), {
+      const data = await apiFetch('/api/medical-result', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: msg }),
       })
-      const data = await res.json()
       onGenerateResult({
         medicalData: data,
         lastMessage: msg,
         chatHistory: chatHistoryRef.current,
       })
     } catch {
-      showToast('网络异常，请检查后端服务是否已启动')
+      showToast('AI服务暂时不可用，请稍后再试')
     } finally {
       setIsGenerating(false)
     }

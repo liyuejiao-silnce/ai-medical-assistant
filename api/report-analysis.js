@@ -2,6 +2,12 @@ import { callZhipu, extractJSON } from './_lib/zhipu.js'
 import { REPORT_SYSTEM_PROMPT, DEFAULT_REPORT } from './_lib/prompts.js'
 
 export default async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*')
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+  if (req.method === 'OPTIONS') return res.status(200).end()
+  if (req.method === 'GET') return res.json({ status: 'ok', endpoint: '/api/report-analysis' })
+
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
 
   const { reportText } = req.body || {}
@@ -24,7 +30,7 @@ export default async function handler(req, res) {
       riskWarning: parsed.riskWarning || DEFAULT_REPORT.riskWarning,
     })
   } catch (err) {
-    console.error('❌ /api/report-analysis 失败:', err.message)
-    res.json(DEFAULT_REPORT)
+    console.error('/api/report-analysis error:', err.message)
+    res.json({ ...DEFAULT_REPORT, _error: err.message })
   }
 }

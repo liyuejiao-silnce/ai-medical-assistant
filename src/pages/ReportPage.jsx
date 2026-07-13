@@ -6,7 +6,7 @@ import PrimaryButton from '../components/PrimaryButton'
 import SecondaryButton from '../components/SecondaryButton'
 import { useToast } from '../components/Toast'
 import { SAFETY_DISCLAIMER } from '../data/aiPrompt'
-import { apiUrl } from '../api'
+import { apiFetch } from '../api'
 import './ReportPage.css'
 const MAX_FILE_SIZE = 7 * 1024 * 1024
 const MAX_WIDTH = 1200
@@ -71,25 +71,16 @@ export default function ReportPage({ onBack, onShowDoctors }) {
 
     try {
       setLoadingStage('正在识别报告...')
-      const res = await fetch(apiUrl('/api/ocr-report'), {
+      const data = await apiFetch('/api/ocr-report', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ imageBase64 }),
       })
 
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}))
-        showToast(errData.error || '报告识别失败，请上传更清晰的图片')
-        return
-      }
-
       setLoadingStage('正在生成解读...')
       await new Promise((r) => setTimeout(r, 600))
-
-      const data = await res.json()
       setResult(data)
     } catch {
-      showToast('网络异常，请检查后端服务是否已启动')
+      showToast('报告识别失败，请上传更清晰的图片')
     } finally {
       setIsAnalyzing(false)
       setLoadingStage('')
@@ -100,9 +91,8 @@ export default function ReportPage({ onBack, onShowDoctors }) {
     if (isGeneratingSummary || !result) return
     setIsGeneratingSummary(true)
     try {
-      const res = await fetch(apiUrl('/api/report-summary'), {
+      const data = await apiFetch('/api/report-summary', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ocrText: result.ocrText || '',
           analysisResult: {
@@ -114,14 +104,13 @@ export default function ReportPage({ onBack, onShowDoctors }) {
           },
         }),
       })
-      const data = await res.json()
       setReportSummary(data)
       // 滚动到摘要区域
       setTimeout(() => {
         document.getElementById('report-summary-section')?.scrollIntoView({ behavior: 'smooth' })
       }, 100)
     } catch {
-      showToast('网络异常，请检查后端服务是否已启动')
+      showToast('生成摘要失败，请稍后重试')
     } finally {
       setIsGeneratingSummary(false)
     }

@@ -7,7 +7,7 @@ import SecondaryButton from '../components/SecondaryButton'
 import { useToast } from '../components/Toast'
 import { RESULT_DATA } from '../data/mockData'
 import { SAFETY_DISCLAIMER } from '../data/aiPrompt'
-import { apiUrl } from '../api'
+import { apiFetch } from '../api'
 import './ResultPage.css'
 
 export default function ResultPage({ onBack, onGenerateSummary, onShowDoctors, data, lastMessage, chatHistory }) {
@@ -19,19 +19,17 @@ export default function ResultPage({ onBack, onGenerateSummary, onShowDoctors, d
     if (isGeneratingSummary) return
     setIsGeneratingSummary(true)
     try {
-      const res = await fetch(apiUrl('/api/medical-summary'), {
+      const result = await apiFetch('/api/medical-summary', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: lastMessage || '',
           chatHistory: chatHistory || [],
           medicalResult: d,
         }),
       })
-      const result = await res.json()
       onGenerateSummary(result)
     } catch {
-      showToast('网络异常，请检查后端服务是否已启动')
+      showToast('AI服务暂时不可用，请稍后再试')
     } finally {
       setIsGeneratingSummary(false)
     }
