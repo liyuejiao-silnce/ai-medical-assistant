@@ -1,0 +1,6 @@
+/* 全局基础重置由 HomePage.css 中的 :root / * / body / #root 规则提供 */
+/* 此文件仅保留最小字体设置作为兜底 */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}

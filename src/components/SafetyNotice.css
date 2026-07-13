@@ -1,0 +1,9 @@
+.safety-notice {
+  background: #E8F1FB;
+  color: #4A90D9;
+  font-size: 11px;
+  text-align: center;
+  padding: 8px 16px;
+  flex-shrink: 0;
+  border-bottom: 1px solid #D6E8FA;
+}

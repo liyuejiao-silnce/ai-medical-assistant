@@ -1,0 +1,51 @@
+.result-container {
+  width: 390px; max-width: 100%; height: 100vh;
+  background: #F0F4F8;
+  display: flex; flex-direction: column;
+  margin: 0 auto; position: relative;
+}
+
+.result-content {
+  flex: 1; overflow-y: auto;
+  padding: 16px 14px;
+  display: flex; flex-direction: column; gap: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* card internals */
+.card-label {
+  font-size: 14px; font-weight: 600; color: #333333;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.card-label-icon { font-size: 16px; }
+
+.card-text { font-size: 14px; color: #555555; line-height: 1.7; }
+.card-text strong { color: #333333; }
+
+/* dept highlight */
+.result-card--dept { text-align: center; padding: 20px 16px; }
+.result-card--dept .card-label { justify-content: center; margin-bottom: 14px; }
+.dept-primary { font-size: 28px; font-weight: 700; color: #4A90D9; letter-spacing: 1px; margin-bottom: 16px; line-height: 1.3; }
+.dept-secondary-label { font-size: 12px; color: #AAAAAA; margin-bottom: 10px; }
+.dept-secondary-list { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.dept-tag { background: #E8F1FB; color: #4A90D9; font-size: 13px; font-weight: 500; padding: 6px 16px; border-radius: 16px; }
+
+/* risk card */
+.result-card--risk { background: #FFF8F0; border-left: 4px solid #F0A860; }
+.result-card--risk .card-label { color: #C27830; }
+.result-card--risk .card-text { color: #8B6914; }
+
+/* prep list */
+.prep-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.prep-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #555555; padding: 10px 12px; background: #F8FAFC; border-radius: 10px; }
+.prep-check { width: 22px; height: 22px; border-radius: 50%; background: #E8F1FB; color: #4A90D9; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+/* actions */
+.result-actions { background: #FFFFFF; padding: 14px 16px; padding-bottom: max(14px, env(safe-area-inset-bottom)); border-top: 1px solid #EEEEEE; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
+.action-btn-row { display: flex; gap: 10px; }
+.action-btn-row > * { flex: 1; }
+
+.result-content::-webkit-scrollbar { width: 3px; }
+.result-content::-webkit-scrollbar-track { background: transparent; }
+.result-content::-webkit-scrollbar-thumb { background: #D0D8E0; border-radius: 3px; }

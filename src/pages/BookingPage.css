@@ -1,0 +1,62 @@
+.booking-container {
+  width: 390px; max-width: 100%; height: 100vh;
+  background: #F0F4F8;
+  display: flex; flex-direction: column;
+  margin: 0 auto; position: relative;
+}
+
+.booking-content {
+  flex: 1; overflow-y: auto;
+  padding: 14px;
+  display: flex; flex-direction: column; gap: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===== 医生卡片 ===== */
+.booking-doctor-card { padding: 16px; }
+.booking-doctor-header { display: flex; gap: 12px; margin-bottom: 12px; }
+.booking-avatar {
+  width: 52px; height: 52px; border-radius: 50%; background: #E8F1FB;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; flex-shrink: 0;
+}
+.booking-doctor-info { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.booking-name-row { display: flex; align-items: center; gap: 8px; }
+.booking-name { font-size: 18px; font-weight: 700; color: #333333; }
+.booking-title-badge { font-size: 12px; color: #4A90D9; background: #E8F1FB; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+.booking-hospital { font-size: 13px; color: #888888; margin: 0; }
+.booking-dept { font-size: 13px; color: #666666; margin: 0; }
+
+.booking-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.booking-tag { font-size: 12px; color: #4A90D9; background: #E8F1FB; padding: 3px 10px; border-radius: 10px; }
+
+/* ===== 信息表格 ===== */
+.booking-section-title { font-size: 15px; font-weight: 700; color: #333333; margin: 0 0 14px 0; }
+
+.booking-info-table { display: flex; flex-direction: column; }
+.booking-info-row {
+  display: flex; align-items: flex-start; padding: 10px 0;
+  border-bottom: 1px solid #F0F0F0;
+}
+.booking-info-row:last-child { border-bottom: none; padding-bottom: 0; }
+.booking-info-row:first-child { padding-top: 0; }
+.booking-info-label { font-size: 13px; color: #888888; width: 80px; flex-shrink: 0; }
+.booking-info-value { font-size: 14px; color: #333333; font-weight: 500; flex: 1; }
+.booking-info-value--highlight { color: #E07830; font-weight: 700; font-size: 16px; }
+
+/* ===== 提示卡片 ===== */
+.booking-notice-card { background: #F8FAFC; }
+.booking-notice { font-size: 13px; color: #888888; margin: 0; line-height: 1.5; }
+
+.booking-disclaimer { text-align: center; font-size: 11px; color: #AAAAAA; padding: 4px 0 8px; margin: 0; }
+
+/* ===== 底部按钮 ===== */
+.booking-bottom-bar {
+  background: #FFFFFF; padding: 14px 16px;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid #EEEEEE; flex-shrink: 0;
+}
+
+.booking-content::-webkit-scrollbar { width: 3px; }
+.booking-content::-webkit-scrollbar-track { background: transparent; }
+.booking-content::-webkit-scrollbar-thumb { background: #D0D8E0; border-radius: 3px; }

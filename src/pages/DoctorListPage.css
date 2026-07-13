@@ -1,0 +1,83 @@
+.doctor-container {
+  width: 390px; max-width: 100%; height: 100vh;
+  background: #F0F4F8;
+  display: flex; flex-direction: column;
+  margin: 0 auto; position: relative;
+}
+
+.doctor-content {
+  flex: 1; overflow-y: auto;
+  padding: 14px 14px;
+  display: flex; flex-direction: column; gap: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===== 推荐说明卡片 ===== */
+.doctor-intro-card { padding: 14px 16px; }
+.intro-row { display: flex; align-items: center; gap: 10px; }
+.intro-icon { font-size: 32px; flex-shrink: 0; }
+.intro-title { font-size: 14px; color: #333333; margin: 0 0 4px; }
+.intro-title strong { color: #4A90D9; }
+.intro-desc { font-size: 12px; color: #999999; margin: 0; }
+
+/* ===== 科室标签 ===== */
+.dept-tabs {
+  display: flex; gap: 8px; overflow-x: auto;
+  padding: 2px 0; -webkit-overflow-scrolling: touch;
+}
+.dept-tabs::-webkit-scrollbar { display: none; }
+
+.dept-tab {
+  padding: 7px 16px; border-radius: 18px;
+  font-size: 13px; font-weight: 500; white-space: nowrap;
+  border: 1px solid #DDDDDD; background: #FFFFFF; color: #666666;
+  cursor: pointer; transition: all 0.2s; font-family: inherit;
+  flex-shrink: 0;
+}
+.dept-tab:hover { border-color: #4A90D9; color: #4A90D9; }
+.dept-tab--active { background: #4A90D9; color: #FFFFFF; border-color: #4A90D9; font-weight: 600; }
+
+/* ===== 医生卡片 ===== */
+.doctor-list { display: flex; flex-direction: column; gap: 10px; }
+.doctor-card { padding: 16px; }
+
+.doctor-header { display: flex; gap: 12px; margin-bottom: 12px; }
+.doctor-avatar {
+  width: 48px; height: 48px; border-radius: 50%; background: #E8F1FB;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+.doctor-info { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.doctor-name-row { display: flex; align-items: center; gap: 8px; }
+.doctor-name { font-size: 16px; font-weight: 700; color: #333333; }
+.doctor-title { font-size: 12px; color: #4A90D9; background: #E8F1FB; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+.doctor-meta { display: flex; flex-direction: column; gap: 2px; }
+.doctor-hospital { font-size: 13px; color: #888888; }
+.doctor-stats { font-size: 11px; color: #AAAAAA; }
+
+/* ===== 擅长标签 ===== */
+.doctor-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.doc-tag { font-size: 11px; color: #4A90D9; background: #E8F1FB; padding: 3px 10px; border-radius: 10px; }
+
+/* ===== 操作按钮 ===== */
+.doctor-actions { display: flex; gap: 10px; }
+.doc-btn {
+  flex: 1; padding: 10px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: all 0.2s; font-family: inherit;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+}
+.doc-btn:active { transform: scale(0.96); }
+
+.doc-btn--primary { background: #4A90D9; color: #FFFFFF; border: none; }
+.doc-btn--primary:hover { background: #357ABD; }
+
+.doc-btn--outline { background: #FFFFFF; color: #4A90D9; border: 1.5px solid #4A90D9; }
+.doc-btn--outline:hover { background: #F5F9FD; }
+
+/* ===== 底部提示 ===== */
+.doctor-bottom-hint { text-align: center; font-size: 11px; color: #AAAAAA; padding: 4px 0 8px; margin: 0; }
+
+.doctor-content::-webkit-scrollbar { width: 3px; }
+.doctor-content::-webkit-scrollbar-track { background: transparent; }
+.doctor-content::-webkit-scrollbar-thumb { background: #D0D8E0; border-radius: 3px; }
