@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import xiaoyiImg from '../assets/xiaoyi/xiaoyi.png'
+import xiaoyiImg from '../assets/xiaoyi/WechatIMG454.jpg'
 import './XiaoyiAvatar.css'
 
 // 状态图片映射（部分图片可能不存在，自动回退到 xiaoyi.png）

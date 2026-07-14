@@ -1,4 +1,4 @@
-import xiaoyiImg from '../assets/xiaoyi/xiaoyi.png'
+import xiaoyiImg from '../assets/xiaoyi/WechatIMG454.jpg'
 import './DynamicDoctorAvatar.css'
 
 export default function DynamicDoctorAvatar({ state = 'idle', size = 64, onClick }) {
