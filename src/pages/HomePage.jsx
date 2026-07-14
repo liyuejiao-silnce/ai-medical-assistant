@@ -5,6 +5,7 @@ import DigitalHumanCard from '../components/DigitalHumanCard'
 import DigitalHumanIntroModal from '../components/DigitalHumanIntroModal'
 import { loadMessages, loadAppointments, loadReports } from '../data/mockData'
 import { getSavedCity } from '../data/locationUtils'
+import { loadProfile } from '../components/HealthProfileCard'
 import { SAFETY_DISCLAIMER } from '../data/aiPrompt'
 import './HomePage.css'
 
@@ -18,6 +19,7 @@ const SERVICES = [
   { icon: '💊', label: '问诊记录', target: 'records' },
   { icon: '🔔', label: '消息中心', target: 'messages' },
   { icon: '🏥', label: '附近医院', target: 'nearby-hospitals' },
+  { icon: '🩺', label: '小医数字助手', target: 'xiaoyi' },
 ]
 
 export default function HomePage({ onNavigate }) {
@@ -27,6 +29,8 @@ export default function HomePage({ onNavigate }) {
   const unreadCount = loadMessages().filter(m => !m.isRead).length
   const apts = loadAppointments().filter(a => a.status === '待就诊')
   const reports = loadReports()
+  const profile = loadProfile()
+  const hasHistory = profile.history && profile.history.length > 0
 
   return (
     <div className="app-container">
@@ -53,6 +57,14 @@ export default function HomePage({ onNavigate }) {
       <main className="home-content">
         {/* 小医 AI 健康助手 */}
         <DigitalHumanCard state="idle" onTalk={() => onNavigate('chat')} onIntro={() => setShowIntro(true)} />
+        {/* 小医提醒 */}
+        {hasHistory && (
+          <div className="home-xiaoyi-reminder" onClick={() => onNavigate('xiaoyi')}>
+            <span>💡</span>
+            <span>根据你的历史记录，你之前咨询过 <strong>{profile.history[0].slice(0, 15)}</strong> 等问题。点击和小医聊聊 →</span>
+          </div>
+        )}
+
         <div className="home-ai-shortcuts-out">
           {[
             { icon: '🩺', label: '症状咨询', target: 'chat', topic: '症状咨询' },

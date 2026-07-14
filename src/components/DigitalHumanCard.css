@@ -4,6 +4,7 @@
 .dhc-info { flex:1; }
 .dhc-name-row { display:flex;align-items:center;gap:8px;margin-bottom:6px; }
 .dhc-name { font-size:18px;font-weight:700;color:#333; }
+.dhc-role { font-size:11px;color:#4A90D9;margin:0 0 4px; }
 .dhc-text { font-size:13px;color:#666;line-height:1.5;margin:0; }
 .dhc-talk-btn { width:100%;padding:10px;border-radius:14px;border:none;background:linear-gradient(135deg,#4A90D9,#5BA0E8);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s; }
 .dhc-talk-btn:hover { box-shadow:0 4px 14px rgba(74,144,217,.35); }

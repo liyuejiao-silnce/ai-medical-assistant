@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import TopBar from '../components/TopBar'
 import BottomNav from '../components/BottomNav'
+import DynamicDoctorAvatar from '../components/DynamicDoctorAvatar'
 import { useToast } from '../components/Toast'
 import { WELCOME_MESSAGES, QUICK_CHIPS } from '../data/mockData'
 import { SAFETY_DISCLAIMER } from '../data/aiPrompt'
@@ -21,6 +22,7 @@ export default function ChatPage({ onBack, onNavigate, initialTopic, onGenerateR
   const [input, setInput] = useState('')
   const [isTyping, setIsTyping] = useState(false)
   const [isGenerating, setIsGenerating] = useState(false)
+  const [dhaState, setDhaState] = useState('idle')
   const lastUserMsgRef = useRef('')
   const chatHistoryRef = useRef([])
   const messagesEndRef = useRef(null)
@@ -37,11 +39,14 @@ export default function ChatPage({ onBack, onNavigate, initialTopic, onGenerateR
   // 调用后端 API 获取 AI 回复
   const fetchAIReply = async (userMessage) => {
     setIsTyping(true)
+    setDhaState('thinking')
     try {
       const data = await apiFetch('/api/chat', {
         method: 'POST',
         body: JSON.stringify({ message: userMessage }),
       })
+      const highRisk = /胸痛|呼吸困难|意识模糊|持续高热/.test(data.reply)
+      setDhaState(highRisk ? 'warning' : 'result')
       setMessages((prev) => {
         const aiMsg = { id: Date.now(), role: 'ai', text: data.reply, time: getTime() }
         const next = [...prev, aiMsg]
@@ -50,8 +55,10 @@ export default function ChatPage({ onBack, onNavigate, initialTopic, onGenerateR
       })
     } catch {
       showToast('AI服务暂时不可用，请稍后再试')
+      setDhaState('idle')
     } finally {
       setIsTyping(false)
+      setTimeout(() => setDhaState('idle'), 4000)
     }
   }
 
@@ -107,6 +114,16 @@ export default function ChatPage({ onBack, onNavigate, initialTopic, onGenerateR
   return (
     <div className="chat-container">
       <TopBar title="AI 健康助手" onBack={onBack} />
+      <div className="chat-dha-bar">
+        <DynamicDoctorAvatar state={dhaState} size={28} />
+        <span className="chat-dha-name">小医 · AI健康助手</span>
+        <span className={`chat-dha-status chat-dha-status--${dhaState}`}>
+          {dhaState === 'idle' && '🟢 在线'}
+          {dhaState === 'thinking' && '⏳ 分析中'}
+          {dhaState === 'result' && '✅ 已就绪'}
+          {dhaState === 'warning' && '⚠️ 需关注'}
+        </span>
+      </div>
 
       <div className="chat-messages">
         {messages.map((msg) => (

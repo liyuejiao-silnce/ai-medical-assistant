@@ -1,0 +1,71 @@
+.xy-container { width:390px;max-width:100%;height:100vh;background:#F0F4F8;display:flex;flex-direction:column;margin:0 auto;position:relative; }
+.xy-content { flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;align-items:center;gap:16px;-webkit-overflow-scrolling:touch; }
+.xy-avatar-section { padding:16px 0 4px;transition:all .3s; }
+.xy-avatar-compact { padding:4px 0;align-self:flex-start; }
+
+.xy-card { text-align:center;background:linear-gradient(135deg,#E8F1FB,#fff);border-radius:20px;padding:20px 18px;width:100%; }
+.xy-title { font-size:18px;font-weight:700;color:#333;margin:0 0 8px; }
+.xy-desc { font-size:14px;color:#666;line-height:1.6;margin:0 0 12px; }
+.xy-notice { font-size:12px;color:#C27830;background:#FFF8F0;padding:8px 14px;border-radius:12px;line-height:1.5;margin:0; }
+
+.xy-shortcuts { display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%; }
+.xy-shortcut { display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;background:#fff;border:none;border-radius:14px;cursor:pointer;font-family:inherit;transition:all .2s;box-shadow:0 1px 3px rgba(0,0,0,.04); }
+.xy-shortcut:hover { background:#F5F9FD;transform:translateY(-2px); }
+.xy-shortcut:active { transform:scale(.95); }
+.xy-shortcut-icon { font-size:24px; }
+.xy-shortcut-label { font-size:12px;color:#555;font-weight:500; }
+
+.xy-actions { display:flex;flex-direction:column;gap:10px;width:100%; }
+
+/* ===== 健康档案按钮 ===== */
+.xy-profile-btn { display:block;margin:0 auto;padding:6px 16px;border-radius:14px;border:1.5px solid #4A90D9;background:#fff;color:#4A90D9;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s; }
+.xy-profile-btn:hover { background:#E8F1FB; }
+.xy-profile-btn:active { transform:scale(.96); }
+
+/* ===== 状态指示条 ===== */
+.xy-status-bar { display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;background:#fff;border-radius:12px;width:100%;box-shadow:0 1px 3px rgba(0,0,0,.04); }
+.xy-status-text { font-size:13px;font-weight:500;color:#999; }
+.xy-status--idle-show { background:transparent;box-shadow:none; }
+.xy-status--idle-show .xy-status-text { color:#BBB; }
+.xy-status--thinking { background:#FFF8F0; }
+.xy-status--thinking .xy-status-text { color:#F0A860;font-weight:600;animation:xyPulseStatus 1s ease-in-out infinite; }
+.xy-status--speaking { background:#F0FAF0; }
+.xy-status--speaking .xy-status-text { color:#52C41A;font-weight:600; }
+.xy-status-dot { width:8px;height:8px;border-radius:50%;background:#F0A860;animation:xyPulseStatus 1s ease-in-out infinite; }
+@keyframes xyPulseStatus { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+/* ===== 聊天消息 ===== */
+.xy-messages { width:100%;display:flex;flex-direction:column;gap:14px;padding-bottom:8px; }
+.xy-msg-row { display:flex;gap:8px;align-items:flex-end;max-width:100%; }
+.xy-msg-row--user { justify-content:flex-end; }
+.xy-msg-row--ai { justify-content:flex-start; }
+.xy-msg-avatar { flex-shrink:0; }
+.xy-msg-bubble { max-width:78%;padding:10px 14px;border-radius:16px;position:relative;word-break:break-word; }
+.xy-bubble--ai { background:#fff;border-bottom-left-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.05); }
+.xy-bubble--user { background:linear-gradient(135deg,#4A90D9,#5BA0E8);color:#fff;border-bottom-right-radius:4px; }
+.xy-bubble-text { font-size:14px;line-height:1.6;white-space:pre-wrap; }
+.xy-bubble--user .xy-bubble-text { color:#fff; }
+.xy-bubble-time { font-size:10px;margin-top:4px;opacity:.5;text-align:right; }
+.xy-bubble--user .xy-bubble-time { color:rgba(255,255,255,.7); }
+
+/* typing dots */
+.xy-bubble--typing { display:flex;gap:4px;align-items:center;padding:12px 16px;min-width:48px; }
+.xy-typing-dot { width:6px;height:6px;border-radius:50%;background:#B0C4DE;animation:xyTypingBounce 1.4s ease-in-out infinite; }
+.xy-typing-dot:nth-child(2) { animation-delay:.2s; }
+.xy-typing-dot:nth-child(3) { animation-delay:.4s; }
+@keyframes xyTypingBounce { 0%,60%,100%{transform:translateY(0);opacity:.4} 30%{transform:translateY(-5px);opacity:1} }
+
+/* ===== 输入框 ===== */
+.xy-input-bar { display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fff;border-top:1px solid #EEE;flex-shrink:0; }
+.xy-input { flex:1;border:1px solid #E5E7EB;border-radius:20px;padding:8px 14px;font-size:14px;outline:none;background:#F8FAFC;font-family:inherit; }
+.xy-input:focus { border-color:#4A90D9;background:#fff; }
+.xy-input::placeholder { color:#BBB; }
+.xy-send-btn { width:36px;height:36px;border-radius:50%;border:none;background:#D6E8FA;color:#fff;font-size:16px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s; }
+.xy-send-btn--active { background:linear-gradient(135deg,#4A90D9,#5BA0E8);box-shadow:0 2px 8px rgba(74,144,217,.4); }
+.xy-send-btn:active { transform:scale(.9); }
+.xy-send-btn:disabled { cursor:not-allowed;opacity:.5; }
+
+.xy-disclaimer { text-align:center;font-size:11px;color:#AAA;padding:4px 12px 6px;margin:0;background:#F0F4F8;flex-shrink:0; }
+.xy-content::-webkit-scrollbar { width:3px; }
+.xy-content::-webkit-scrollbar-track { background:transparent; }
+.xy-content::-webkit-scrollbar-thumb { background:#D0D8E0;border-radius:3px; }

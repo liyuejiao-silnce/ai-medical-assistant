@@ -1,0 +1,34 @@
+.hpc-overlay { position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:9999;animation:hpcFadeIn .25s; }
+@keyframes hpcFadeIn { from{opacity:0} to{opacity:1} }
+.hpc-card { background:#fff;border-radius:20px;width:340px;max-width:90vw;max-height:80vh;overflow-y:auto;animation:hpcSlideUp .3s; }
+@keyframes hpcSlideUp { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+.hpc-header { display:flex;justify-content:space-between;align-items:center;padding:18px 18px 12px; }
+.hpc-title { font-size:17px;font-weight:700;color:#333;margin:0; }
+.hpc-close { width:28px;height:28px;border-radius:50%;border:none;background:#F0F0F0;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center; }
+.hpc-body { padding:0 18px;display:flex;flex-direction:column;gap:4px; }
+.hpc-row { display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #F5F5F5; }
+.hpc-row:last-child { border-bottom:none; }
+.hpc-icon { font-size:18px;flex-shrink:0; }
+.hpc-label { font-size:13px;color:#888;width:60px;flex-shrink:0; }
+.hpc-value { font-size:14px;color:#333;font-weight:500; }
+.hpc-value--empty { color:#BBB; }
+.hpc-input { flex:1;border:1px solid #E5E7EB;border-radius:8px;padding:6px 10px;font-size:14px;outline:none;font-family:inherit; }
+.hpc-input:focus { border-color:#4A90D9; }
+
+.hpc-history { padding:12px 18px;border-top:1px solid #F0F0F0; }
+.hpc-history-title { font-size:14px;font-weight:700;color:#333;margin:0 0 8px; }
+.hpc-history-item { display:flex;justify-content:space-between;padding:6px 0;font-size:12px;border-bottom:1px solid #F8F8F8; }
+.hpc-history-item:last-child { border-bottom:none; }
+.hpc-history-q { color:#555; }
+.hpc-history-time { color:#BBB;flex-shrink:0;margin-left:8px; }
+
+.hpc-footer { display:flex;gap:8px;padding:14px 18px;border-top:1px solid #F0F0F0; }
+.hpc-btn { flex:1;padding:10px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s; }
+.hpc-btn--edit { background:#E8F1FB;color:#4A90D9;border:none; }
+.hpc-btn--save { background:#4A90D9;color:#fff;border:none; }
+.hpc-btn--cancel { background:#F0F0F0;color:#888;border:none; }
+.hpc-btn:active { transform:scale(.96); }
+
+.hpc-card::-webkit-scrollbar { width:3px; }
+.hpc-card::-webkit-scrollbar-track { background:transparent; }
+.hpc-card::-webkit-scrollbar-thumb { background:#D0D8E0;border-radius:3px; }

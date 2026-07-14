@@ -20,6 +20,7 @@ export default function DigitalHumanCard({ state = 'idle', onTalk, onIntro }) {
             <span className="dhc-name">小医</span>
             <DigitalHumanStatusBadge state={state} />
           </div>
+          <p className="dhc-role">AI数字健康助手</p>
           <p className="dhc-text">{STATE_TEXT[state] || STATE_TEXT.idle}</p>
         </div>
       </div>

@@ -33,6 +33,7 @@ import HospitalDetailPage from './pages/HospitalDetailPage'
 import HospitalDoctorsPage from './pages/HospitalDoctorsPage'
 import HospitalRoutePage from './pages/HospitalRoutePage'
 import VisitReminderPage from './pages/VisitReminderPage'
+import XiaoyiAIPage from './pages/XiaoyiAIPage'
 import ProjectIntroPage from './pages/ProjectIntroPage'
 import { getSavedCity, saveCity } from './data/locationUtils'
 
@@ -142,6 +143,9 @@ export default function App() {
           onCitySelected={(city) => { setSelectedCity(city); saveCity(city) }}
         />
       )}
+
+      {/* ========== 小医数字助手 ========== */}
+      {page === 'xiaoyi' && <XiaoyiAIPage onBack={() => setPage('home')} onNavigate={navigate} />}
 
       {/* ========== 项目说明 ========== */}
       {page === 'project-intro' && <ProjectIntroPage onBack={() => setPage('home')} onNavigate={navigate} />}

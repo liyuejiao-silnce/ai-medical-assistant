@@ -1,0 +1,9 @@
+.xvb-btn { display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border-radius:16px;border:2px solid #4A90D9;background:#fff;color:#4A90D9;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .3s;position:relative;overflow:hidden; }
+.xvb-btn:hover { background:#F5F9FD; }
+.xvb-btn--active { background:#4A90D9;color:#fff;border-color:#4A90D9; }
+.xvb-btn--disabled { opacity:.5;cursor:not-allowed;border-color:#DDD;color:#999; }
+.xvb-btn--disabled:hover { background:#fff; }
+.xvb-icon { font-size:22px; }
+.xvb-label { font-size:14px; }
+.xvb-wave { position:absolute;inset:-2px;border-radius:18px;border:2px solid rgba(74,144,217,.4);animation:xvbWaveAnimation 1.2s ease-out infinite;pointer-events:none; }
+@keyframes xvbWaveAnimation { 0%{transform:scale(1);opacity:1} 100%{transform:scale(1.4);opacity:0} }
