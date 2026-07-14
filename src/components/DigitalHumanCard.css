@@ -1,0 +1,10 @@
+.dhc-card { background:#fff;border-radius:20px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,.06);transition:background .3s; }
+.dhc-card--warning { background:#FFF8F0; }
+.dhc-body { display:flex;align-items:center;gap:14px;margin-bottom:12px; }
+.dhc-info { flex:1; }
+.dhc-name-row { display:flex;align-items:center;gap:8px;margin-bottom:6px; }
+.dhc-name { font-size:18px;font-weight:700;color:#333; }
+.dhc-text { font-size:13px;color:#666;line-height:1.5;margin:0; }
+.dhc-talk-btn { width:100%;padding:10px;border-radius:14px;border:none;background:linear-gradient(135deg,#4A90D9,#5BA0E8);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s; }
+.dhc-talk-btn:hover { box-shadow:0 4px 14px rgba(74,144,217,.35); }
+.dhc-talk-btn:active { transform:scale(.97); }

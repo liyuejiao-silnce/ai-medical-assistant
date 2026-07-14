@@ -44,6 +44,32 @@
 .booking-info-value { font-size: 14px; color: #333333; font-weight: 500; flex: 1; }
 .booking-info-value--highlight { color: #E07830; font-weight: 700; font-size: 16px; }
 
+/* ===== 病情描述 ===== */
+.booking-textarea { width: 100%; border: 1px solid #E5E7EB; border-radius: 10px; padding: 12px; font-size: 14px; resize: vertical; font-family: inherit; line-height: 1.6; outline: none; box-sizing: border-box; background: #FAFBFC; }
+.booking-textarea:focus { border-color: #4A90D9; background: #FFFFFF; }
+.booking-textarea::placeholder { color: #BBBBBB; }
+.booking-upload-hint { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding: 10px 12px; background: #F8FAFC; border: 1.5px dashed #D0D8E0; border-radius: 10px; }
+.upload-placeholder { font-size: 13px; color: #888888; }
+.upload-note { font-size: 11px; color: #BBBBBB; }
+
+/* ===== 须知列表 ===== */
+.notice-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.notice-list li { font-size: 13px; color: #666666; line-height: 1.5; }
+
+/* ===== 提交成功 ===== */
+.success-card { text-align: center; padding: 40px 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.success-icon { font-size: 56px; }
+.success-title { font-size: 20px; font-weight: 700; color: #333333; margin: 0; }
+.success-desc { font-size: 14px; color: #666666; margin: 0; line-height: 1.5; }
+.success-info { background: #FFFFFF; border-radius: 12px; padding: 16px; width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.success-row { display: flex; justify-content: space-between; font-size: 14px; color: #888888; }
+.success-row strong { color: #333333; }
+.success-actions { display: flex; gap: 10px; width: 100%; margin-top: 8px; }
+.success-btn { flex: 1; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.2s; }
+.success-btn:active { transform: scale(0.96); }
+.success-btn--primary { background: #4A90D9; color: #FFFFFF; border: none; }
+.success-btn--outline { background: #FFFFFF; color: #4A90D9; border: 1.5px solid #4A90D9; }
+
 /* ===== 提示卡片 ===== */
 .booking-notice-card { background: #F8FAFC; }
 .booking-notice { font-size: 13px; color: #888888; margin: 0; line-height: 1.5; }

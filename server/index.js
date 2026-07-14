@@ -708,6 +708,34 @@ app.post('/api/report-summary', async (req, res) => {
   }
 })
 
+// POST /api/regeo —— 高德逆地理编码
+app.post('/api/regeo', async (req, res) => {
+  const { latitude, longitude } = req.body || {}
+  if (latitude == null || longitude == null) {
+    return res.status(400).json({ ok: false, error: 'Missing latitude or longitude' })
+  }
+  const apiKey = process.env.AMAP_API_KEY
+  if (!apiKey) {
+    console.error('❌ Missing AMAP_API_KEY')
+    return res.json({ ok: false, error: 'Missing AMAP_API_KEY' })
+  }
+  try {
+    const url = `https://restapi.amap.com/v3/geocode/regeo?key=${apiKey}&location=${longitude},${latitude}&extensions=base&output=JSON`
+    const resp = await fetch(url)
+    const data = await resp.json()
+    if (data.status !== '1' || !data.regeocode) {
+      return res.json({ ok: false, error: 'Failed to resolve location' })
+    }
+    const addr = data.regeocode.addressComponent || {}
+    const city = addr.city || addr.province || ''
+    const resolvedCity = (Array.isArray(city) ? city[0] : city) || addr.province || ''
+    res.json({ ok: true, city: resolvedCity, province: addr.province || '', district: addr.district || '', formattedAddress: data.regeocode.formatted_address || '' })
+  } catch (err) {
+    console.error('❌ /api/regeo error:', err.message)
+    res.json({ ok: false, error: 'Failed to resolve location' })
+  }
+})
+
 app.listen(PORT, () => {
   const hasKey = !!process.env.ZHIPU_API_KEY
   console.log(`✅ AI 健康助手后端已启动：http://localhost:${PORT}`)

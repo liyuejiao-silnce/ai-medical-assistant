@@ -1,0 +1,27 @@
+.msg-container { width:390px;max-width:100%;height:100vh;background:#F0F4F8;display:flex;flex-direction:column;margin:0 auto;position:relative;padding-bottom:46px; }
+.msg-content { flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch; }
+.msg-toolbar { display:flex;justify-content:space-between;align-items:center; }
+.msg-unread { font-size:13px;color:#4A90D9;font-weight:600; }
+.msg-toolbar-actions { display:flex;gap:8px; }
+.msg-action-btn { font-size:11px;color:#4A90D9;background:transparent;border:1px solid #4A90D9;padding:3px 10px;border-radius:12px;cursor:pointer;font-family:inherit;white-space:nowrap; }
+.msg-action-btn:hover { background:#E8F1FB; }
+.msg-tabs { display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch; }
+.msg-tabs::-webkit-scrollbar { display:none; }
+.msg-tab { padding:5px 12px;border-radius:14px;font-size:12px;font-weight:500;border:1px solid #DDD;background:#fff;color:#666;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .2s;flex-shrink:0;display:flex;align-items:center;gap:4px; }
+.msg-tab--active { background:#4A90D9;color:#fff;border-color:#4A90D9; }
+.msg-tab-count { font-size:10px; }
+.msg-empty { text-align:center;padding:40px;color:#AAA;font-size:14px; }
+.msg-list { display:flex;flex-direction:column;gap:6px; }
+.msg-item { display:flex;gap:12px;padding:14px;background:#fff;border-radius:12px;cursor:pointer;transition:background .2s;box-shadow:0 1px 3px rgba(0,0,0,.04);align-items:flex-start; }
+.msg-item:hover { background:#F8FAFC; }
+.msg-item--unread { background:#F0F6FD; }
+.msg-icon { font-size:24px;flex-shrink:0;margin-top:2px; }
+.msg-body { flex:1;min-width:0; }
+.msg-header { display:flex;justify-content:space-between;align-items:center;margin-bottom:4px; }
+.msg-title { font-size:14px;font-weight:600;color:#333; }
+.msg-dot { width:7px;height:7px;border-radius:50%;background:#4A90D9;flex-shrink:0; }
+.msg-preview { font-size:12px;color:#888;margin:0 0 4px;line-height:1.4; }
+.msg-time { font-size:11px;color:#BBB; }
+.msg-content::-webkit-scrollbar { width:3px; }
+.msg-content::-webkit-scrollbar-track { background:transparent; }
+.msg-content::-webkit-scrollbar-thumb { background:#D0D8E0;border-radius:3px; }

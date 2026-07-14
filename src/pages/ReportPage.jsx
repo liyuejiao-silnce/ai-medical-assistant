@@ -6,6 +6,7 @@ import PrimaryButton from '../components/PrimaryButton'
 import SecondaryButton from '../components/SecondaryButton'
 import { useToast } from '../components/Toast'
 import { SAFETY_DISCLAIMER } from '../data/aiPrompt'
+import { addReport } from '../data/mockData'
 import { apiFetch } from '../api'
 import './ReportPage.css'
 const MAX_FILE_SIZE = 7 * 1024 * 1024
@@ -35,7 +36,7 @@ function compressImage(file, callback) {
   reader.readAsDataURL(file)
 }
 
-export default function ReportPage({ onBack, onShowDoctors }) {
+export default function ReportPage({ onBack, onShowDoctors, onBooking }) {
   const { showToast } = useToast()
   const fileInputRef = useRef(null)
   const [image, setImage] = useState(null)
@@ -235,16 +236,33 @@ export default function ReportPage({ onBack, onShowDoctors }) {
                 🔍 找相关科室医生
               </PrimaryButton>
               <div className="action-btn-row">
-                <SecondaryButton onClick={() => showToast('即将进入在线问诊，并附带报告解读结果')}>
+                <SecondaryButton onClick={() => {
+                  const dept = result?.recommendedDepartments?.[0] || '全科'
+                  onBooking && onBooking({ name: dept + '医生', department: dept, price: 39, hospital: '推荐医院' }, 'online')
+                }}>
                   💬 在线问诊
                 </SecondaryButton>
                 <SecondaryButton
                   variant="outline"
-                  onClick={handleGenerateSummary}
+                  onClick={() => {
+                    addReport({
+                      reportType: result.reportType,
+                      summary: result.summary,
+                      departments: result.recommendedDepartments,
+                      riskWarning: result.riskWarning,
+                    })
+                    showToast('已保存到健康档案')
+                  }}
                 >
-                  {isGeneratingSummary ? '⏳ 生成中...' : '📄 生成报告问诊摘要'}
+                  💾 保存到健康档案
                 </SecondaryButton>
               </div>
+              <SecondaryButton
+                variant="outline"
+                onClick={handleGenerateSummary}
+              >
+                {isGeneratingSummary ? '⏳ 生成中...' : '📄 生成报告问诊摘要'}
+              </SecondaryButton>
             </div>
 
             {/* 报告问诊摘要 */}

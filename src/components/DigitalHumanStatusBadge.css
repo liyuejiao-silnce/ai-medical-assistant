@@ -1,0 +1,6 @@
+.dhb-badge { display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#4A90D9;background:#E8F1FB;padding:2px 8px;border-radius:10px;font-weight:500; }
+.dhb-dot { width:6px;height:6px;border-radius:50%;background:#4A90D9; }
+.badge-pulse .dhb-dot { animation:pulseDot 1s ease-in-out infinite; }
+.badge-orange { color:#C27830;background:#FFF8F0; }
+.badge-orange .dhb-dot { background:#F0A860; }
+@keyframes pulseDot { 0%,100%{opacity:1} 50%{opacity:.3} }

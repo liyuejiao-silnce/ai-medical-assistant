@@ -1,0 +1,53 @@
+.pi-container { width:390px;max-width:100%;height:100vh;background:#F0F4F8;display:flex;flex-direction:column;margin:0 auto;position:relative; }
+.pi-content { flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch;padding-bottom:24px; }
+
+.pi-hero-card { background:linear-gradient(135deg,#4A90D9,#357ABD);color:#fff;text-align:center;padding:28px 20px; }
+.pi-hero-title { font-size:22px;font-weight:800;margin:0 0 6px; }
+.pi-hero-sub { font-size:13px;opacity:.85;margin:0 0 14px; }
+.pi-hero-tags { display:flex;flex-wrap:wrap;justify-content:center;gap:6px; }
+.pi-tag { font-size:11px;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:12px; }
+
+.pi-section-title { font-size:15px;font-weight:700;color:#333;margin:0 0 12px;padding-left:8px;border-left:3px solid #4A90D9;line-height:1.3; }
+.pi-text { font-size:14px;color:#666;line-height:1.7;margin:0; }
+
+/* 痛点 */
+.pi-pain-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+.pi-pain-item { background:#F8FAFC;border-radius:12px;padding:14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px; }
+.pi-pain-icon { font-size:28px; }
+.pi-pain-title { font-size:13px;font-weight:700;color:#333; }
+.pi-pain-desc { font-size:11px;color:#888;line-height:1.4; }
+
+/* 功能 */
+.pi-feature-list { display:flex;flex-direction:column;gap:10px; }
+.pi-feature-item { display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #F0F0F0; }
+.pi-feature-item:last-child { border-bottom:none;padding-bottom:0; }
+.pi-feature-icon { font-size:28px;flex-shrink:0;margin-top:2px; }
+.pi-feature-title { font-size:14px;font-weight:700;color:#333;display:block;margin-bottom:2px; }
+.pi-feature-desc { font-size:12px;color:#888;line-height:1.5;margin:0; }
+
+/* 体验路径 */
+.pi-path-list { display:flex;flex-direction:column;gap:12px; }
+.pi-path-item { background:#F8FAFC;border-radius:14px;padding:16px; }
+.pi-path-header { display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:15px;font-weight:700;color:#333; }
+.pi-path-steps { display:flex;flex-direction:column;gap:6px;margin-bottom:12px; }
+.pi-step { display:flex;align-items:flex-start;gap:8px; }
+.pi-step-num { width:20px;height:20px;border-radius:50%;background:#4A90D9;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px; }
+.pi-step-text { font-size:13px;color:#555;line-height:1.5; }
+.pi-path-btn { width:100%;padding:8px;border-radius:10px;border:1.5px solid #4A90D9;background:#fff;color:#4A90D9;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s; }
+.pi-path-btn:hover { background:#E8F1FB; }
+
+/* 技术 */
+.pi-tech-row { display:flex;padding:9px 0;border-bottom:1px solid #F0F0F0; }
+.pi-tech-row:last-child { border-bottom:none;padding-bottom:0; }
+.pi-tech-label { font-size:13px;color:#888;width:80px;flex-shrink:0; }
+.pi-tech-value { font-size:13px;color:#333;font-weight:500; }
+
+/* 安全 */
+.pi-safety-card { background:#FFF8F0;border-left:3px solid #F0A860; }
+.pi-safety-title { color:#C27830;border-left-color:transparent;padding-left:0; }
+.pi-safety-list { margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px; }
+.pi-safety-list li { font-size:13px;color:#8B6914;line-height:1.5; }
+.pi-disclaimer { text-align:center;font-size:11px;color:#AAA;padding:4px 0;margin:0; }
+.pi-content::-webkit-scrollbar { width:3px; }
+.pi-content::-webkit-scrollbar-track { background:transparent; }
+.pi-content::-webkit-scrollbar-thumb { background:#D0D8E0;border-radius:3px; }

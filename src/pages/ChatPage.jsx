@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import TopBar from '../components/TopBar'
-import SafetyNotice from '../components/SafetyNotice'
+import BottomNav from '../components/BottomNav'
 import { useToast } from '../components/Toast'
 import { WELCOME_MESSAGES, QUICK_CHIPS } from '../data/mockData'
 import { SAFETY_DISCLAIMER } from '../data/aiPrompt'
@@ -13,7 +13,7 @@ function getWelcome(topic) {
   return WELCOME_MESSAGES.default
 }
 
-export default function ChatPage({ onBack, initialTopic, onGenerateResult }) {
+export default function ChatPage({ onBack, onNavigate, initialTopic, onGenerateResult }) {
   const { showToast } = useToast()
   const [messages, setMessages] = useState(() => [
     { id: 0, role: 'ai', text: getWelcome(initialTopic).text, time: '' },
@@ -107,7 +107,6 @@ export default function ChatPage({ onBack, initialTopic, onGenerateResult }) {
   return (
     <div className="chat-container">
       <TopBar title="AI 健康助手" onBack={onBack} />
-      <SafetyNotice text="🛡️ 对话已加密 · 你的隐私信息受到严格保护" />
 
       <div className="chat-messages">
         {messages.map((msg) => (
@@ -172,6 +171,7 @@ export default function ChatPage({ onBack, initialTopic, onGenerateResult }) {
       </div>
 
       <p className="chat-disclaimer">⚕️ {SAFETY_DISCLAIMER}</p>
+      <BottomNav active="chat" onNavigate={onNavigate} />
     </div>
   )
 }

@@ -1,0 +1,17 @@
+.ns-container { width:390px;max-width:100%;height:100vh;background:#F0F4F8;display:flex;flex-direction:column;margin:0 auto;position:relative; }
+.ns-content { flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch; }
+.ns-section-title { font-size:15px;font-weight:700;color:#333;margin:0 0 12px;padding-left:8px;border-left:3px solid #4A90D9;line-height:1.3; }
+.ns-row { display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #F0F0F0; }
+.ns-row:last-child { border-bottom:none;padding-bottom:0; }
+.ns-label { font-size:14px;color:#444; }
+.ns-toggle { width:44px;height:24px;border-radius:12px;border:none;background:#DDD;cursor:pointer;position:relative;transition:background .2s;padding:0; }
+.ns-toggle--on { background:#4A90D9; }
+.ns-toggle-dot { position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2); }
+.ns-toggle--on .ns-toggle-dot { left:22px; }
+.ns-remind-options { display:flex;gap:8px; }
+.ns-remind-btn { padding:8px 16px;border-radius:10px;font-size:13px;font-weight:500;border:1.5px solid #DDD;background:#fff;color:#666;cursor:pointer;font-family:inherit;transition:all .2s; }
+.ns-remind-btn--active { border-color:#4A90D9;background:#E8F1FB;color:#4A90D9;font-weight:600; }
+.ns-quiet { font-size:14px;color:#888;margin:0; }
+.ns-content::-webkit-scrollbar { width:3px; }
+.ns-content::-webkit-scrollbar-track { background:transparent; }
+.ns-content::-webkit-scrollbar-thumb { background:#D0D8E0;border-radius:3px; }
